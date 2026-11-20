@@ -1,0 +1,44 @@
+<section class="item-root style-ashbury">
+
+    <aside></aside>
+
+    <article>
+
+        {{> "systems/neph5e/templates/header.hbs"}}
+
+        <main>
+
+            <div class="left center">
+
+                {{> "systems/neph5e/templates/image.hbs"
+                    src=document.system.illustration
+                    title="illustration"
+                    editPath="system.illustration"
+                    glow=true
+                }}
+
+            </div>
+
+            <div class="right">
+
+                {{> "systems/neph5e/templates/input.hbs"
+                    title="caracteristique"
+                    name=(concat versionPath ".caracteristique")
+                    value=data.caracteristique
+                }}
+
+                {{> "systems/neph5e/templates/input.hbs"
+                    title="difficulte"
+                    name=(concat versionPath ".difficulte")
+                    value=data.difficulte
+                }}
+
+                {{> "systems/neph5e/templates/description.hbs"}}
+
+            </div>
+
+        </main>
+
+    </article>
+
+</section>

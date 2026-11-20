@@ -1,0 +1,33 @@
+<section class="item-root style-classique">
+
+    <aside></aside>
+
+    <article>
+
+        {{> "systems/neph5e/templates/header.hbs"}}
+
+        <main>
+
+            <div class="banner">
+
+                {{> "systems/neph5e/templates/input.hbs"
+                    title="caracteristique"
+                    name=(concat versionPath ".caracteristique")
+                    value=data.caracteristique
+                }}
+
+                {{> "systems/neph5e/templates/input.hbs"
+                    title="difficulte"
+                    name=(concat versionPath ".difficulte")
+                    value=data.difficulte
+                }}
+
+            </div>
+
+            {{> "systems/neph5e/templates/description.hbs"}}
+
+        </main>
+
+    </article>
+
+</section>

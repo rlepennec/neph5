@@ -7,6 +7,12 @@ import { Version } from "../common/version.js";
 
 export class NephilimItemSheet extends NephilimMixinSheet(foundry.applications.api.DocumentSheetV2) {
 
+    /**
+     * La version que montre une fiche propre à des règles, null pour une fiche commune ou une
+     * fiche v5 (qui suit Version.decrite).
+     */
+    static VERSION = null;
+
     static get documentClass() {
         return NephilimItem;
     }
@@ -136,8 +142,12 @@ export class NephilimItemSheet extends NephilimMixinSheet(foundry.applications.a
         // Une version que le modèle ne décrit pas encore n'a aucun champ : plutôt que de
         // laisser chaque fiche masquer ses blocs un à un, on en rend une autre, qui garde
         // l'en-tête et annonce qu'il n'y a rien à montrer. Un seul endroit pour trente-cinq
-        // types, et rien à défaire le jour où la version sera décrite.
-        if (!Version.decrite(this.document, this.version)) {
+        // types, et rien à défaire le jour où la version sera décrite. Une fiche propre à une
+        // version (VERSION) s'affiche toujours dans la sienne, même si tous ses champs sont
+        // encore vides, et jamais dans une autre.
+        const propre = this.constructor.VERSION;
+        const montree = propre != null ? this.version === propre : Version.decrite(this.document, this.version);
+        if (!montree) {
             parts.main.template = `systems/neph5e/templates/version-vide.html`;
             return parts;
         }

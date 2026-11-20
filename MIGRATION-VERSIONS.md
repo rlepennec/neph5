@@ -1224,6 +1224,18 @@ tronc commun évoluera au fil de l'intégration des règles.
   passent dans `module/common/regles/v5/` et `feature/core/regles/v5/`. Hors du code v5, n'importent
   plus de v5 que : les modèles de données (listes de choix de leur partie v5), les migrations
   (à retirer), et `neph5e.js` pour enregistrer le jeu. **La neutralisation du commun est finie.**
+- **La compétence décrite en v2, v3 et eidolon (20 novembre 2026).** Modèle : v2 description ; v3
+  description, caractéristique, difficulté (`difficulte`), textes libres facultatifs ; eidolon
+  description et élément (comme en v5). Une même compétence a une description par version. Fiches
+  `CompetenceSheetV2`, `CompetenceSheetV3`, `CompetenceSheetEidolon`
+  (`feature/competence/regles/<version>/item/`), chacune en styles classique et Ashbury, inspirées
+  de la fiche v5 (sans la chronologie des vécus, propre à la v5). Jeux `JeuV2` et `JeuV3` créés
+  (`module/regles/v2`, `module/regles/v3`), enregistrés par `neph5e.js` ; le jeu eidolon fournit sa
+  fiche de compétence. La compétence est ainsi compatible avec v2, v3, v5 et eidolon ; le groupe de
+  compétences reste v5. `NephilimItemSheet.VERSION` : une fiche d'objet propre à une version
+  s'affiche toujours dans la sienne, même champs vides (sinon « version non décrite », faute de
+  données), et jamais dans une autre ; les fiches v5 n'en déclarent pas et suivent
+  `Version.decrite`.
 - **Corrections relevées en chemin (8 novembre 2026).** Un token lié après coup restait retiré de la
   liste des tokens de son acteur (défaut de Foundry : le formulaire envoie toujours `actorId`) : ses
   icônes ne suivaient plus les états ; un hook `updateToken` le réinscrit. La fiche et le HUD

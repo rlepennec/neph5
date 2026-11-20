@@ -12,6 +12,8 @@ import { Repertoire } from "./module/item/repertoire.js";
 import { Regles } from "./module/regles/regles.js";
 import { JeuV5 } from "./module/regles/v5/jeu.js";
 import { JeuEidolon } from "./module/regles/eidolon/jeu.js";
+import { JeuV2 } from "./module/regles/v2/jeu.js";
+import { JeuV3 } from "./module/regles/v3/jeu.js";
 import { Version } from "./module/common/version.js";
 import { NephilimActor } from "./module/actor/nephilimActor.js";
 import { NephilimActorDirectory } from "./module/actor/nephilimActorDirectory.js";
@@ -75,6 +77,8 @@ Hooks.once("init", function () {
     // Les jeux de règles disponibles (voir Regles)
     Regles.enregistrer(JeuV5);
     Regles.enregistrer(JeuEidolon);
+    Regles.enregistrer(JeuV2);
+    Regles.enregistrer(JeuV3);
 
     CONFIG.Item.documentClass = NephilimItem;
     CONFIG.Actor.documentClass = NephilimActor;

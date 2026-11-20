@@ -1,0 +1,28 @@
+<section class="item-root style-classique">
+
+    <aside></aside>
+
+    <article>
+
+        {{> "systems/neph5e/templates/header.hbs"}}
+
+        <main>
+
+            <div class="banner">
+
+                {{> "systems/neph5e/templates/select.hbs"
+                    title="element"
+                    name=(concat versionPath ".element")
+                    value=data.element
+                    options=context.elements
+                }}
+
+            </div>
+
+            {{> "systems/neph5e/templates/description.hbs"}}
+
+        </main>
+
+    </article>
+
+</section>

@@ -1,7 +1,16 @@
+import { CompetenceSheetEidolon } from "../../../feature/competence/regles/eidolon/item/competence.js";
+
 /**
- * Le jeu de règles d'eidolon (voir Regles pour le contrat), vide en attendant les règles : il ne
- * fournit aucune fiche, aucun type ne lui est donc compatible (voir Version.compatible).
+ * Le jeu de règles de eidolon (voir Regles pour le contrat), en cours de description : il ne fournit
+ * que les fiches des types déjà décrits, qui deviennent ainsi compatibles avec la version (voir
+ * Version.compatible).
  */
 export const JeuEidolon = {
-    version: 'eidolon'
+    version: 'eidolon',
+
+    fiches: {
+        Item: {
+            competence: CompetenceSheetEidolon
+        }
+    }
 };
