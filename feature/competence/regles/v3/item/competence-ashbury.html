@@ -21,17 +21,16 @@
 
             <div class="right">
 
-                {{> "systems/neph5e/templates/input.hbs"
-                    title="caracteristique"
-                    name=(concat versionPath ".caracteristique")
-                    value=data.caracteristique
-                }}
+                {{!-- Même bandeau que le sélecteur d'élément, avec deux lignes de saisie --}}
+                <div class="selector texte">
+                    <h1>{{translate "caracteristique"}}</h1>
+                    <textarea name="{{versionPath}}.caracteristique" rows="2"{{#if @root.locked}} disabled{{/if}}>{{data.caracteristique}}</textarea>
+                </div>
 
-                {{> "systems/neph5e/templates/input.hbs"
-                    title="difficulte"
-                    name=(concat versionPath ".difficulte")
-                    value=data.difficulte
-                }}
+                <div class="selector texte">
+                    <h1>{{translate "difficulte"}}</h1>
+                    <textarea name="{{versionPath}}.difficulte" rows="2"{{#if @root.locked}} disabled{{/if}}>{{data.difficulte}}</textarea>
+                </div>
 
                 {{> "systems/neph5e/templates/description.hbs"}}
 

@@ -1288,6 +1288,16 @@ form.nephilim.item .item-root.style-ashbury {
             font-size: 1.1em;
             margin: 0;
         }
+
+        // Un texte libre de deux lignes (caractéristique et difficulté de la compétence v3) :
+        // même taille que la liste, il prend la place laissée par le libellé
+        textarea {
+            flex: 1;
+            margin: 0 0 0 12px;
+            font-size: 1.1em;
+            font-family: @vk-font-body;
+            resize: none;
+        }
     }
 
     // Liste déroulante ouverte : le navigateur la peint hors du thème sombre.
