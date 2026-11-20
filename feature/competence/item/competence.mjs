@@ -13,11 +13,14 @@ import { VersionMigration } from "../../../module/migration/versionMigration.js"
  * édition à l'autre, et que le système la pose lui-même à la création comme à la
  * duplication.
  *
- * CE QUI PASSE EN VERSION : la description, qui peut être réécrite d'une édition à l'autre,
- * et l'élément, qui est une notion de règles.
+ * CE QUI PASSE EN VERSION : la description, propre à chaque édition (une même compétence peut
+ * être décrite différemment d'une version à l'autre), et les notions de règles :
+ *   - v2 : la description ;
+ *   - v3 : la description, la caractéristique et la difficulté (textes libres, facultatifs) ;
+ *   - v5 et eidolon : la description et l'élément.
  *
- * LES CHUNKS v2, v3 ET eidolon SONT VIDES, en attendant que ces systèmes soient décrits : une
- * fiche ouverte dessus n'affiche que son en-tête et son image.
+ * Une version n'est utilisable que si son jeu de règles déclare la compétence compatible (voir
+ * Version.compatible) : déclarer ses champs ici ne suffit pas.
  */
 export class CompetenceDataModel extends foundry.abstract.TypeDataModel {
 
@@ -38,8 +41,42 @@ export class CompetenceDataModel extends foundry.abstract.TypeDataModel {
             versions: new ChunkField
             (
                 {
-                    v2: new VersionField({}, { scope: 'v2' }),
-                    v3: new VersionField({}, { scope: 'v3' }),
+                    v2: new VersionField
+                    (
+                        {
+                            description: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            )
+                        },
+                        { scope: 'v2' }
+                    ),
+                    v3: new VersionField
+                    (
+                        {
+                            description: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            ),
+                            caracteristique: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            ),
+                            difficulte: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            )
+                        },
+                        { scope: 'v3' }
+                    ),
                     v5: new VersionField
                     (
                         {
@@ -59,7 +96,25 @@ export class CompetenceDataModel extends foundry.abstract.TypeDataModel {
                         },
                         { scope: 'v5' }
                     ),
-                    eidolon: new VersionField({}, { scope: 'eidolon' })
+                    eidolon: new VersionField
+                    (
+                        {
+                            description: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            ),
+                            element: new foundry.data.fields.StringField
+                            (
+                                {
+                                    initial: 'air',
+                                    choices: Constants.ELEMENTS
+                                }
+                            )
+                        },
+                        { scope: 'eidolon' }
+                    )
                 },
                 { scope: 'versions' }
             )
