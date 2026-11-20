@@ -21,15 +21,15 @@
 
             <div class="right">
 
-                {{!-- Même bandeau que le sélecteur d'élément, avec deux lignes de saisie --}}
+                {{!-- Même bandeau, sur une ligne, que le sélecteur d'élément de la v5 --}}
                 <div class="selector texte">
                     <h1>{{translate "caracteristique"}}</h1>
-                    <textarea name="{{versionPath}}.caracteristique" rows="2"{{#if @root.locked}} disabled{{/if}}>{{data.caracteristique}}</textarea>
+                    <input type="text" name="{{versionPath}}.caracteristique" value="{{data.caracteristique}}"{{#if @root.locked}} disabled{{/if}}/>
                 </div>
 
                 <div class="selector texte">
                     <h1>{{translate "difficulte"}}</h1>
-                    <textarea name="{{versionPath}}.difficulte" rows="2"{{#if @root.locked}} disabled{{/if}}>{{data.difficulte}}</textarea>
+                    <input type="text" name="{{versionPath}}.difficulte" value="{{data.difficulte}}"{{#if @root.locked}} disabled{{/if}}/>
                 </div>
 
                 {{> "systems/neph5e/templates/description.hbs"}}
