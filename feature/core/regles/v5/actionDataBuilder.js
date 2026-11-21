@@ -337,7 +337,11 @@ export class ActionDataBuilder {
             // du monde dont il est issu : un joueur n'a en général aucun droit sur ce
             // dernier, et le lien restait inerte sous son clic. Les deux portent le même
             // nom et la même image — seul le document ouvert change.
-            data.richSentence = data.richSentence.replaceAll("${item}", (this.action?.embedded ?? this.item).link);
+            // Le lien est écrit avec le nom brut : Document.link l'échappe déjà, et le gabarit
+            // du chat ({{richSentence}}) l'échappe une seconde fois. Le chat affichait alors
+            // « d&#x27;eau » au lieu de « d'eau ».
+            const lie = this.action?.embedded ?? this.item;
+            data.richSentence = data.richSentence.replaceAll("${item}", `@UUID[${lie.uuid}]{${lie.name}}`);
         } else if (this.ka != null) {
             data.richSentence = data.richSentence.replaceAll("${ka}", this.ka);
         } else if (this.sentence != null) {
