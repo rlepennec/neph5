@@ -64,6 +64,19 @@ const POSITIONS = {
 };
 
 /**
+ * Les dimensions propres à une version de règles, quand la fiche de cette version n'a pas la
+ * mise en page de la v5. Seuls les styles listés sont remplacés ; les autres gardent la ligne
+ * du type ci-dessus.
+ */
+//  type              version   classique          ashbury
+//                              larg.  haut.       larg.  haut.
+const POSITIONS_VERSION = {
+
+    competence:   { v3: { classique: [  730, 500 ] } },
+
+};
+
+/**
  * Repli pour un type absent de la table — un type ajouté dont on aurait oublié
  * la ligne ouvrira une fenêtre viable plutôt que la fenêtre par défaut de
  * Foundry, qui ignore la mise en page du système.
@@ -71,11 +84,18 @@ const POSITIONS = {
 const POSITION_DEFAUT = { classique: [ 850, 650 ], ashbury: [ 1220, 720 ] };
 
 /**
- * @param type  Le type d'item (`document.type`).
- * @param style La valeur du réglage `styleItemSheet`.
+ * @param type    Le type d'item (`document.type`).
+ * @param style   La valeur du réglage `styleItemSheet`.
+ * @param version La version de règles de la fiche, null pour ignorer les dimensions propres
+ *                aux versions.
  * @returns { width, height } prêt à être posé dans les options d'application.
  */
-export function positionOf(type, style) {
+export function positionOf(type, style, version = null) {
+    const propre = POSITIONS_VERSION[type]?.[version]?.[style];
+    if (propre != null) {
+        const [width, height] = propre;
+        return { width, height };
+    }
     const parType = POSITIONS[type] ?? POSITION_DEFAUT;
     // Un style inconnu (réglage corrompu, style ajouté sans mettre la table à
     // jour) retombe sur `classique`, qui est le défaut du réglage lui-même.

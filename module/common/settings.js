@@ -35,7 +35,7 @@ export const registerSystemSettings = function () {
                     // Les fiches deja ouvertes changent aussi de taille : sans
                     // cela, le nouveau style s'afficherait dans les dimensions
                     // de l'ancien jusqu'a la prochaine ouverture.
-                    app.setPosition(positionOf(app.document.type, value));
+                    app.setPosition(positionOf(app.document.type, value, Version.world));
                     app.render(false);
                 }
             }

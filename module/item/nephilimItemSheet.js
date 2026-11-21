@@ -49,7 +49,8 @@ export class NephilimItemSheet extends NephilimMixinSheet(foundry.applications.a
         const type = options.document?.type;
         if (type != null) {
             const style = game.settings.get('neph5e', 'styleItemSheet');
-            merged.position = Object.assign({}, merged.position, positionOf(type, style));
+            // La version de la fiche est la version de travail (voir Version.world)
+            merged.position = Object.assign({}, merged.position, positionOf(type, style, Version.world));
         }
         return merged;
     }
