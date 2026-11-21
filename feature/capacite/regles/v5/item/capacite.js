@@ -2,8 +2,15 @@ import { NephilimItemSheet } from "../../../../../module/item/nephilimItemSheet.
 
 export class CapaciteSheet extends NephilimItemSheet {
 
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  550,  500 ],
+        ashbury:   [  850,  680 ]
+    };
+
     static DEFAULT_OPTIONS = {
-        // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
         classes: ["vk-capacite"]
     }
 

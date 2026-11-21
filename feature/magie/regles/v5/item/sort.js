@@ -6,7 +6,13 @@ import { SortDataModel } from "../../../item/sort.mjs";
 
 export class SortSheet extends NephilimItemSheet {
 
-    // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  850,  550 ],
+        ashbury:   [ 1220,  920 ]
+    };
 
     static PARTS = {
         main: {

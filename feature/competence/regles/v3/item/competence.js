@@ -10,6 +10,14 @@ export class CompetenceSheetV3 extends NephilimItemSheet {
     static VERSION = 'v3';
 
     /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  730,  500 ],
+        ashbury:   [  800,  470 ]
+    };
+
+    /**
      * La compétence n'est pas éditable lorsqu'elle est ouverte depuis un acteur.
      * @override
      */

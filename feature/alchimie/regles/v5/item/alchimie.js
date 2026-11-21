@@ -2,8 +2,15 @@ import { NephilimItemSheet } from "../../../../../module/item/nephilimItemSheet.
 
 export class AlchimieSheet extends NephilimItemSheet {
 
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  550,  500 ],
+        ashbury:   [  700,  500 ]
+    };
+
     static DEFAULT_OPTIONS = {
-        // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
         classes: ["vk-alchimie"]
     }
 

@@ -1243,6 +1243,13 @@ tronc commun évoluera au fil de l'intégration des règles.
   `assezComplexe` par défaut). Menus du gabarit de l'élément v5 dans les deux styles. Passerelle
   dans `CompetenceDataModel.migrateData` : une valeur hors liste (texte libre des premiers essais)
   est retirée, la valeur initiale la remplace.
+- **Tailles des fiches d'objets (21 novembre 2026).** Chaque classe de fiche déclare ses
+  dimensions d'ouverture par style, `static TAILLES = { classique, ashbury }` : une classe
+  correspond à un type et une version, la taille vit à côté du gabarit qu'elle dimensionne.
+  `NephilimItemSheet.TAILLES` est le repli (fiches vides comprises), `NephilimItemSheet.taille(style)`
+  choisit le couple. `module/item/positions.js` est supprimé ; au changement de style, les fiches
+  ouvertes prennent la taille de leur propre classe. Valeurs inchangées (compétence v3 classique
+  730 × 500).
 - **Corrections relevées en chemin (8 novembre 2026).** Un token lié après coup restait retiré de la
   liste des tokens de son acteur (défaut de Foundry : le formulaire envoie toujours `actorId`) : ses
   icônes ne suivaient plus les états ; un hook `updateToken` le réinscrit. La fiche et le HUD

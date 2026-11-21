@@ -5,7 +5,13 @@ import { NephilimItemSheet } from "../../../../../module/item/nephilimItemSheet.
 
 export class InvocationSheet extends NephilimItemSheet {
 
-    // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [ 1040,  730 ],
+        ashbury:   [ 1220,  700 ]
+    };
 
     static PARTS = {
         main: {

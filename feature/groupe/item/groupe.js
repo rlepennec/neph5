@@ -8,8 +8,15 @@ import { NephilimItemSheet } from "../../../module/item/nephilimItemSheet.js";
  */
 export class GroupeSheet extends NephilimItemSheet {
 
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  650,  550 ],
+        ashbury:   [  900,  550 ]
+    };
+
     static DEFAULT_OPTIONS = {
-        // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
         classes: ["vk-groupe"]
     }
 

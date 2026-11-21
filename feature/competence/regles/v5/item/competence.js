@@ -4,7 +4,13 @@ import { Version } from "../../../../../module/common/version.js";
 
 export class CompetenceSheet extends NephilimItemSheet {
 
-    // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  550,  500 ],
+        ashbury:   [  800,  470 ]
+    };
 
     /**
      * La compétence n'est pas éditable lorsqu'elle est ouverte depuis un acteur.

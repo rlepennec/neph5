@@ -4,8 +4,15 @@ import { Version } from "../../../../../module/common/version.js";
 
 export class DracomachieSheet extends NephilimItemSheet {
 
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  960,  670 ],
+        ashbury:   [  960,  670 ]
+    };
+
     static DEFAULT_OPTIONS = {
-        // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
         classes: ["vk-dracomachie"]
     }
 

@@ -1,7 +1,6 @@
 import { NephilimItem } from "./nephilimItem.js"
 import { NephilimMixinSheet } from "../common/nephilimSheetMixin.js";
 import { ItemOptionsSelector } from "../../feature/core/itemOptionsSelector.js";
-import { positionOf } from "./positions.js";
 import { Version } from "../common/version.js";
 
 
@@ -22,7 +21,37 @@ export class NephilimItemSheet extends NephilimMixinSheet(foundry.applications.a
     }
 
     /**
-     * Pose la taille d'ouverture correspondant au type ET au style courant.
+     * Les dimensions d'ouverture de la fiche, [largeur, hauteur], PAR STYLE (le réglage
+     * `styleItemSheet`). Chaque fiche déclare les siennes : une classe de fiche correspond à un
+     * type ET une version de règles (voir Fiches), sa taille vit donc à côté du gabarit qu'elle
+     * dimensionne. Une fiche commune (période, groupe) sert toutes les versions avec la même
+     * taille. Celle-ci est le repli : une fiche qui n'en déclare pas, comme la fiche vide d'un
+     * type sans fiche dans la version, ouvre une fenêtre viable plutôt que la fenêtre par défaut
+     * de Foundry, qui ignore la mise en page du système.
+     *
+     * Repères mesurés lors du portage ashbury, à garder en tête en réglant :
+     *   - trois colonnes ne tiennent pas sous 950 px (l'illustration de l'habitus tombait à
+     *     77 px, le vécu embarqué à 27 px à 900) ;
+     *   - 1220 convient aux fiches à trois colonnes, 1400 au métamorphe.
+     */
+    static TAILLES = {
+        classique: [  850, 650 ],
+        ashbury:   [ 1220, 720 ]
+    };
+
+    /**
+     * @param style La valeur du réglage `styleItemSheet`.
+     * @returns { width, height } prêt à être posé dans les options d'application.
+     */
+    static taille(style) {
+        // Un style inconnu (réglage corrompu, style ajouté sans mettre les fiches à jour)
+        // retombe sur `classique`, qui est le défaut du réglage lui-même.
+        const [width, height] = this.TAILLES[style] ?? this.TAILLES.classique ?? NephilimItemSheet.TAILLES.classique;
+        return { width, height };
+    }
+
+    /**
+     * Pose la taille d'ouverture de la fiche (voir TAILLES) selon le style courant.
      *
      * Pourquoi ici : `static DEFAULT_OPTIONS` est evalue une seule fois, au
      * chargement de la classe, alors que `styleItemSheet` est un reglage
@@ -40,17 +69,15 @@ export class NephilimItemSheet extends NephilimMixinSheet(foundry.applications.a
      *
      * La taille calculee ecrase tout `position` heriter des DEFAULT_OPTIONS,
      * puisque la fusion a deja eu lieu. Les feuilles n'ont donc plus a en
-     * declarer — toutes les valeurs sont dans positions.js.
+     * declarer que leurs TAILLES.
      *
      * @override
      */
     _initializeApplicationOptions(options) {
         const merged = super._initializeApplicationOptions(options);
-        const type = options.document?.type;
-        if (type != null) {
+        if (options.document?.type != null) {
             const style = game.settings.get('neph5e', 'styleItemSheet');
-            // La version de la fiche est la version de travail (voir Version.world)
-            merged.position = Object.assign({}, merged.position, positionOf(type, style, Version.world));
+            merged.position = Object.assign({}, merged.position, this.constructor.taille(style));
         }
         return merged;
     }

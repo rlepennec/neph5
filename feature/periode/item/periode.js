@@ -4,8 +4,15 @@ import { NephilimItemSheet } from "../../../module/item/nephilimItemSheet.js";
 
 export class PeriodeSheet extends NephilimItemSheet {
 
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  750,  795 ],
+        ashbury:   [  900,  780 ]
+    };
+
     static DEFAULT_OPTIONS = {
-        // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
         classes: ["vk-periode"]
     }
 

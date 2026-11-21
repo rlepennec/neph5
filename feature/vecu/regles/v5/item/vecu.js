@@ -16,8 +16,15 @@ export class VecuSheet extends NephilimItemSheet {
         return true;
     }
 
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  880,  580 ],
+        ashbury:   [ 1220,  760 ]
+    };
+
     static DEFAULT_OPTIONS = {
-        // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
         classes: ["vk-vecu"],
         actions: {
             addMnemos: VecuSheet._onAddMnemos,

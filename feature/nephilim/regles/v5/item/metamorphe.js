@@ -4,7 +4,13 @@ import { NephilimItemSheet } from "../../../../../module/item/nephilimItemSheet.
 
 export class MetamorpheSheet extends NephilimItemSheet {
 
-    // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  970,  750 ],
+        ashbury:   [ 1400,  820 ]
+    };
 
     static PARTS = {
         main: {

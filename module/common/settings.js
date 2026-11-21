@@ -1,6 +1,5 @@
 import { NettoyageDialog } from "./nettoyage.js";
 import { Fiches } from "./fiches.js";
-import { positionOf } from "../item/positions.js";
 import { Repertoire } from "../item/repertoire.js";
 import { Version } from "./version.js";
 
@@ -31,11 +30,11 @@ export const registerSystemSettings = function () {
         default: 'classique',
         onChange: value => {
             for (const app of foundry.applications.instances.values()) {
-                if (app.document?.documentName === "Item") {
+                if (app.document?.documentName === "Item" && typeof app.constructor.taille === 'function') {
                     // Les fiches deja ouvertes changent aussi de taille : sans
                     // cela, le nouveau style s'afficherait dans les dimensions
                     // de l'ancien jusqu'a la prochaine ouverture.
-                    app.setPosition(positionOf(app.document.type, value, Version.world));
+                    app.setPosition(app.constructor.taille(value));
                     app.render(false);
                 }
             }

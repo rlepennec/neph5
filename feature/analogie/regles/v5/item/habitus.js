@@ -6,8 +6,15 @@ import { HabitusDataModel } from "../../../item/habitus.mjs";
 
 export class HabitusSheet extends NephilimItemSheet {
 
+    /**
+     * Taille d'ouverture par style, [largeur, hauteur] (voir NephilimItemSheet.TAILLES).
+     */
+    static TAILLES = {
+        classique: [  850,  550 ],
+        ashbury:   [ 1220,  720 ]
+    };
+
     static DEFAULT_OPTIONS = {
-        // Taille d'ouverture : voir module/item/positions.js (elle depend du style).
         classes: ["vk-habitus"]
     }
 
