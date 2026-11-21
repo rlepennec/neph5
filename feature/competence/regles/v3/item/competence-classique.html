@@ -10,16 +10,18 @@
 
             <div class="banner">
 
-                {{> "systems/neph5e/templates/input.hbs"
+                {{> "systems/neph5e/templates/select.hbs"
                     title="caracteristique"
                     name=(concat versionPath ".caracteristique")
                     value=data.caracteristique
+                    options=context.caracteristiques
                 }}
 
-                {{> "systems/neph5e/templates/input.hbs"
+                {{> "systems/neph5e/templates/select.hbs"
                     title="difficulte"
                     name=(concat versionPath ".difficulte")
                     value=data.difficulte
+                    options=context.difficultes
                 }}
 
             </div>

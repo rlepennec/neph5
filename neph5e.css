@@ -7839,12 +7839,6 @@ form.nephilim.item .item-root.style-ashbury div.clef p {
   font-size: 1.1em;
   margin: 0;
 }
-form.nephilim.item .item-root.style-ashbury div.selector input[type="text"],
-form.nephilim.item .item-root.style-ashbury div.clef input[type="text"] {
-  flex: 1;
-  margin: 0 0 0 12px;
-  font-size: 1.1em;
-}
 form.nephilim.item .item-root.style-ashbury select option {
   color: #1a1a1a;
   background-color: #ffffff;

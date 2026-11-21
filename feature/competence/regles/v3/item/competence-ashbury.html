@@ -21,16 +21,19 @@
 
             <div class="right">
 
-                {{!-- Même bandeau, sur une ligne, que le sélecteur d'élément de la v5 --}}
-                <div class="selector texte">
-                    <h1>{{translate "caracteristique"}}</h1>
-                    <input type="text" name="{{versionPath}}.caracteristique" value="{{data.caracteristique}}"{{#if @root.locked}} disabled{{/if}}/>
-                </div>
+                {{> "systems/neph5e/templates/select.hbs"
+                    title="caracteristique"
+                    name=(concat versionPath ".caracteristique")
+                    value=data.caracteristique
+                    options=context.caracteristiques
+                }}
 
-                <div class="selector texte">
-                    <h1>{{translate "difficulte"}}</h1>
-                    <input type="text" name="{{versionPath}}.difficulte" value="{{data.difficulte}}"{{#if @root.locked}} disabled{{/if}}/>
-                </div>
+                {{> "systems/neph5e/templates/select.hbs"
+                    title="difficulte"
+                    name=(concat versionPath ".difficulte")
+                    value=data.difficulte
+                    options=context.difficultes
+                }}
 
                 {{> "systems/neph5e/templates/description.hbs"}}
 

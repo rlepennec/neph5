@@ -1,6 +1,7 @@
 import { ChunkField } from "../../../module/field/chunkField.js";
 import { VersionField } from "../../../module/field/versionField.js";
 import { Constants } from "../../../module/common/regles/v5/constants.js";
+import { ConstantsV3 } from "../../../module/common/regles/v3/constants.js";
 import { UUIDField } from "../../../module/field/UUIDField.js";
 import { VersionMigration } from "../../../module/migration/versionMigration.js";
 
@@ -16,7 +17,7 @@ import { VersionMigration } from "../../../module/migration/versionMigration.js"
  * CE QUI PASSE EN VERSION : la description, propre à chaque édition (une même compétence peut
  * être décrite différemment d'une version à l'autre), et les notions de règles :
  *   - v2 : la description ;
- *   - v3 : la description, la caractéristique et la difficulté (textes libres, facultatifs) ;
+ *   - v3 : la description, la caractéristique et la difficulté (listes de choix, voir ConstantsV3) ;
  *   - v5 et eidolon : la description et l'élément.
  *
  * Une version n'est utilisable que si son jeu de règles déclare la compétence compatible (voir
@@ -65,13 +66,15 @@ export class CompetenceDataModel extends foundry.abstract.TypeDataModel {
                             caracteristique: new foundry.data.fields.StringField
                             (
                                 {
-                                    required: false
+                                    initial: 'agile',
+                                    choices: ConstantsV3.CARACTERISTIQUES
                                 }
                             ),
                             difficulte: new foundry.data.fields.StringField
                             (
                                 {
-                                    required: false
+                                    initial: 'assezComplexe',
+                                    choices: ConstantsV3.DIFFICULTES
                                 }
                             )
                         },
@@ -130,6 +133,14 @@ export class CompetenceDataModel extends foundry.abstract.TypeDataModel {
      * @returns the migrated source data.
      */
     static migrateData(source) {
+        // [1.8.0] La caractéristique et la difficulté v3 furent d'abord des textes libres : une
+        // valeur hors des listes est retirée, la valeur initiale la remplace. À retirer avec les
+        // passerelles.
+        const v3 = source?.versions?.v3;
+        if (v3 != null) {
+            if (v3.caracteristique !== undefined && !ConstantsV3.CARACTERISTIQUES.includes(v3.caracteristique)) delete v3.caracteristique;
+            if (v3.difficulte !== undefined && !ConstantsV3.DIFFICULTES.includes(v3.difficulte)) delete v3.difficulte;
+        }
         return VersionMigration.apply('competence', source);
     }
 

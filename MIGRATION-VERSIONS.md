@@ -1236,6 +1236,13 @@ tronc commun évoluera au fil de l'intégration des règles.
   s'affiche toujours dans la sienne, même champs vides (sinon « version non décrite », faute de
   données), et jamais dans une autre ; les fiches v5 n'en déclarent pas et suivent
   `Version.decrite`.
+  Puis (21 novembre 2026) : en v3, la caractéristique et la difficulté sont des listes de choix
+  (`ConstantsV3`, `module/common/regles/v3/constants.js`) : caractéristique agile, endurant, fort,
+  initié, intelligent, séduisant (ordre alphabétique, `agile` par défaut) ; difficulté pas complexe,
+  peu complexe, assez complexe, complexe, très complexe (du plus simple au plus complexe,
+  `assezComplexe` par défaut). Menus du gabarit de l'élément v5 dans les deux styles. Passerelle
+  dans `CompetenceDataModel.migrateData` : une valeur hors liste (texte libre des premiers essais)
+  est retirée, la valeur initiale la remplace.
 - **Corrections relevées en chemin (8 novembre 2026).** Un token lié après coup restait retiré de la
   liste des tokens de son acteur (défaut de Foundry : le formulaire envoie toujours `actorId`) : ses
   icônes ne suivaient plus les états ; un hook `updateToken` le réinscrit. La fiche et le HUD
