@@ -6,13 +6,13 @@ import { Version } from "../../../module/common/version.js";
 /**
  * Un groupe de compétences (voir Groupe).
  *
- * CE QUI RESTE À LA RACINE : ce qui ne dépend pas des règles. L'identifiant, l'illustration et
- * ses compétences (leurs sid), partagées par toutes les versions.
+ * CE QUI RESTE À LA RACINE : ce qui ne dépend pas des règles. L'identifiant, l'illustration, la
+ * description (facultative) et ses compétences (leurs sid), partagées par toutes les versions.
  *
  * CE QUI PASSE EN VERSION : `enabled`, qui dit si le groupe vaut pour cette version de règles
- * (ses compétences y sont alors actives, voir Groupe), la description, propre à chaque version
- * et facultative, et, en v2 seulement, la base du groupe, une caractéristique ou un calcul sur
- * les caractéristiques, seulement enregistrée pour l'instant.
+ * (ses compétences y sont alors actives, voir Groupe), et, en v2 seulement, la base du groupe,
+ * une caractéristique ou un calcul sur les caractéristiques, seulement enregistrée pour
+ * l'instant.
  *
  * Le groupe est compatible avec v2, v3, v5 et eidolon : leurs jeux le déclarent dans `types`
  * (voir Version.compatible), avec sa fiche commune.
@@ -33,6 +33,12 @@ export class GroupeDataModel extends foundry.abstract.TypeDataModel {
                     initial: "systems/neph5e/assets/vk/items/competence.webp"
                 }
             ),
+            description: new foundry.data.fields.StringField
+            (
+                {
+                    required: false
+                }
+            ),
             competences: new foundry.data.fields.ArrayField
             (
                 new foundry.data.fields.StringField(),
@@ -46,12 +52,6 @@ export class GroupeDataModel extends foundry.abstract.TypeDataModel {
                     v2: new VersionField
                     (
                         {
-                            description: new foundry.data.fields.StringField
-                            (
-                                {
-                                    required: false
-                                }
-                            ),
                             base: new foundry.data.fields.StringField
                             (
                                 {
@@ -61,42 +61,9 @@ export class GroupeDataModel extends foundry.abstract.TypeDataModel {
                         },
                         { scope: 'v2' }
                     ),
-                    v3: new VersionField
-                    (
-                        {
-                            description: new foundry.data.fields.StringField
-                            (
-                                {
-                                    required: false
-                                }
-                            )
-                        },
-                        { scope: 'v3' }
-                    ),
-                    v5: new VersionField
-                    (
-                        {
-                            description: new foundry.data.fields.StringField
-                            (
-                                {
-                                    required: false
-                                }
-                            )
-                        },
-                        { scope: 'v5' }
-                    ),
-                    eidolon: new VersionField
-                    (
-                        {
-                            description: new foundry.data.fields.StringField
-                            (
-                                {
-                                    required: false
-                                }
-                            )
-                        },
-                        { scope: 'eidolon' }
-                    )
+                    v3: new VersionField({}, { scope: 'v3' }),
+                    v5: new VersionField({}, { scope: 'v5' }),
+                    eidolon: new VersionField({}, { scope: 'eidolon' })
                 },
                 { scope: 'versions' }
             )

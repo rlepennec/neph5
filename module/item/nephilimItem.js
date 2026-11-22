@@ -82,8 +82,9 @@ export class NephilimItem extends Item {
      */
     get description() {
 
-        // Hors d'une fiche, personne n'a choisi de version : on prend celle du monde.
-        const description = Version.data(this).description;
+        // Hors d'une fiche, personne n'a choisi de version : on prend celle du monde. Un objet
+        // dont la description est commune à toutes les versions la porte à la racine (le groupe).
+        const description = Version.data(this).description ?? this.system?.description;
         if (description != null) {
             return description;
         }
@@ -91,7 +92,7 @@ export class NephilimItem extends Item {
         if (this.sid != null) {
             const original = game.items.find(i => i.sid === this.sid);
             if (original != null) {
-                return Version.data(original).description;
+                return Version.data(original).description ?? original.system?.description;
             }
         }
         return null;
