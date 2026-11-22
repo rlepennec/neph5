@@ -10,9 +10,9 @@ import { Version } from "../../../module/common/version.js";
  * ses compétences (leurs sid), partagées par toutes les versions.
  *
  * CE QUI PASSE EN VERSION : `enabled`, qui dit si le groupe vaut pour cette version de règles
- * (ses compétences y sont alors actives, voir Groupe), et, en v2 seulement, la base du groupe,
- * une caractéristique ou un calcul sur les caractéristiques, seulement enregistrée pour
- * l'instant. Les versions v3, v5 et eidolon ne portent que `enabled`.
+ * (ses compétences y sont alors actives, voir Groupe), la description, propre à chaque version
+ * et facultative, et, en v2 seulement, la base du groupe, une caractéristique ou un calcul sur
+ * les caractéristiques, seulement enregistrée pour l'instant.
  *
  * Le groupe est compatible avec v2, v3, v5 et eidolon : leurs jeux le déclarent dans `types`
  * (voir Version.compatible), avec sa fiche commune.
@@ -46,6 +46,12 @@ export class GroupeDataModel extends foundry.abstract.TypeDataModel {
                     v2: new VersionField
                     (
                         {
+                            description: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            ),
                             base: new foundry.data.fields.StringField
                             (
                                 {
@@ -55,9 +61,42 @@ export class GroupeDataModel extends foundry.abstract.TypeDataModel {
                         },
                         { scope: 'v2' }
                     ),
-                    v3: new VersionField({}, { scope: 'v3' }),
-                    v5: new VersionField({}, { scope: 'v5' }),
-                    eidolon: new VersionField({}, { scope: 'eidolon' })
+                    v3: new VersionField
+                    (
+                        {
+                            description: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            )
+                        },
+                        { scope: 'v3' }
+                    ),
+                    v5: new VersionField
+                    (
+                        {
+                            description: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            )
+                        },
+                        { scope: 'v5' }
+                    ),
+                    eidolon: new VersionField
+                    (
+                        {
+                            description: new foundry.data.fields.StringField
+                            (
+                                {
+                                    required: false
+                                }
+                            )
+                        },
+                        { scope: 'eidolon' }
+                    )
                 },
                 { scope: 'versions' }
             )
