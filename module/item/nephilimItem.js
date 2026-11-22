@@ -17,6 +17,8 @@ export class NephilimItem extends Item {
             cercle: "systems/neph5e/assets/icons/voie.webp",
             chute: "systems/neph5e/assets/icons/chute.webp",
             competence: "systems/neph5e/assets/icons/competence.webp",
+            // Le groupe de compétences prend l'icône de la compétence
+            groupe: "systems/neph5e/assets/icons/competence.webp",
             periode: "systems/neph5e/assets/icons/periode.webp",
             vecu: "systems/neph5e/assets/icons/vecu.webp",
         }
@@ -172,6 +174,11 @@ export class NephilimItem extends Item {
 
                 case 'tekhne':
                     this.img = root + "coupe.webp";
+                    break;
+
+                // Le groupe de compétences prend l'icône de la compétence
+                case 'groupe':
+                    this.img = root + "competence.webp";
                     break;
 
                 default:
