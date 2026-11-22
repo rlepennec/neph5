@@ -12,5 +12,8 @@ export const JeuEidolon = {
         Item: {
             competence: CompetenceSheetEidolon
         }
-    }
+    },
+
+    // Compatible sans fiche propre : le groupe garde sa fiche commune
+    types: { Item: ['groupe'] }
 };

@@ -1,7 +1,7 @@
 import { NephilimItemSheet } from "../../../module/item/nephilimItemSheet.js";
 
 /**
- * L'éditeur d'un groupe de compétences : son nom (l'en-tête), sa base, et ses compétences,
+ * L'éditeur d'un groupe de compétences : son nom (l'en-tête), sa base (en v2), et ses compétences,
  * qu'on y dépose et qu'on en retire. Les versions de règles pour lesquelles il vaut se règlent
  * dans sa configuration, comme pour tout objet (voir ItemOptionsSelector).
  * Supprimer le groupe ne supprime pas ses compétences.
@@ -28,7 +28,7 @@ export class GroupeSheet extends NephilimItemSheet {
 
     /**
      * Le nom, les compatibilités et les compétences ne dépendent pas des règles : la fiche
-     * s'affiche même pour une version où le groupe ne définit rien (v2...), au lieu de la fiche
+     * s'affiche même pour une version où le groupe ne définit rien (v3, v5, eidolon), au lieu de la fiche
      * « version vide ».
      * @override
      */

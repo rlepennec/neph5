@@ -10,9 +10,12 @@ import { Version } from "../../../module/common/version.js";
  * ses compétences (leurs sid), partagées par toutes les versions.
  *
  * CE QUI PASSE EN VERSION : `enabled`, qui dit si le groupe vaut pour cette version de règles
- * (ses compétences y sont alors actives, voir Groupe), et la base du groupe, une
- * caractéristique ou un calcul sur les caractéristiques, seulement enregistrée pour l'instant.
- * Les versions v2, v3 et eidolon ne portent encore que `enabled`.
+ * (ses compétences y sont alors actives, voir Groupe), et, en v2 seulement, la base du groupe,
+ * une caractéristique ou un calcul sur les caractéristiques, seulement enregistrée pour
+ * l'instant. Les versions v3, v5 et eidolon ne portent que `enabled`.
+ *
+ * Le groupe est compatible avec v2, v3, v5 et eidolon : leurs jeux le déclarent dans `types`
+ * (voir Version.compatible), avec sa fiche commune.
  */
 export class GroupeDataModel extends foundry.abstract.TypeDataModel {
 
@@ -40,9 +43,7 @@ export class GroupeDataModel extends foundry.abstract.TypeDataModel {
             versions: new ChunkField
             (
                 {
-                    v2: new VersionField({}, { scope: 'v2' }),
-                    v3: new VersionField({}, { scope: 'v3' }),
-                    v5: new VersionField
+                    v2: new VersionField
                     (
                         {
                             base: new foundry.data.fields.StringField
@@ -52,8 +53,10 @@ export class GroupeDataModel extends foundry.abstract.TypeDataModel {
                                 }
                             )
                         },
-                        { scope: 'v5' }
+                        { scope: 'v2' }
                     ),
+                    v3: new VersionField({}, { scope: 'v3' }),
+                    v5: new VersionField({}, { scope: 'v5' }),
                     eidolon: new VersionField({}, { scope: 'eidolon' })
                 },
                 { scope: 'versions' }
@@ -75,6 +78,14 @@ export class GroupeDataModel extends foundry.abstract.TypeDataModel {
                 source.versions[version].enabled = source.compatibilites.includes(version);
             }
             delete source.compatibilites;
+        }
+        // [1.8.0] La base fut d'abord rangée en v5 : elle passe en v2, sans écraser une base v2
+        // déjà saisie. À retirer avec les passerelles.
+        const v5 = source?.versions?.v5;
+        if (v5 != null && 'base' in v5) {
+            source.versions.v2 ??= {};
+            if (source.versions.v2.base === undefined) source.versions.v2.base = v5.base;
+            delete v5.base;
         }
         return super.migrateData(source);
     }

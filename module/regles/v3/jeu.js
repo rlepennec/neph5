@@ -12,5 +12,8 @@ export const JeuV3 = {
         Item: {
             competence: CompetenceSheetV3
         }
-    }
+    },
+
+    // Compatible sans fiche propre : le groupe garde sa fiche commune
+    types: { Item: ['groupe'] }
 };
