@@ -134,8 +134,9 @@ export class VecuSheet extends NephilimItemSheet {
      */
     async _onSubmit(event, form, formData) {
 
-        // Update competences
-        const size = this.document.system.competences.length;
+        // Update competences. Le champ est facultatif : un vécu à qui l'on n'a jamais donné de
+        // compétence ne l'a pas du tout, et l'enregistrement échouait sur sa longueur.
+        const size = this.document.system.competences?.length ?? 0;
         const competences = [];
         for (let index = 0; index < size; index++) {
             const name = "system.competences.[" + index + "]";

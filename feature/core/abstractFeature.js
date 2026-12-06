@@ -433,7 +433,7 @@ export class AbstractFeature {
         if (original.type === 'competence') {
             for (let v of this.actor.items.filter(i => i.type === 'vecu' && AbstractFeature.isActive(this.actor, i))) {
                 const item = game.items.find(i => i.sid === v.sid);
-                if (v.system.competences.find(c => c === sid) != null) {
+                if (v.system.competences?.find(c => c === sid) != null) {
                     const degre = v.system.degre;
                     const sapiences = AbstractFeature.degreToSapiences(degre);
                     details.push({
