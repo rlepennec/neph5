@@ -467,7 +467,7 @@ export class AbstractFeature {
         if (original.type === 'competence') {
             for (let v of incarnations.vecusActifs()) {
                 const item = game.items.find(i => i.sid === v.sid);
-                if (Version.data(v).competences.find(c => c === sid) != null) {
+                if (Version.data(v).competences?.find(c => c === sid) != null) {
                     const degre = incarnations.degreAcquis(v);
                     const sapiences = AbstractFeature.degreToSapiences(degre);
                     details.push({

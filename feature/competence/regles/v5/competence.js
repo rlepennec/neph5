@@ -75,7 +75,7 @@ export class Competence extends AbstractFeature {
         if (!Groupe.estActive(this.sid)) return 0;
         let total = 0;
         for (let vecu of new IncarnationsV5(this.actor).vecusActifs().filter(v =>
-            Version.data(v).competences.find(c => c === this.sid) != null)) {
+            Version.data(v).competences?.find(c => c === this.sid) != null)) {
             total = total + AidesV5.getSapiences(new IncarnationsV5(this.actor).degreAcquis(vecu));
         }
         return total;
@@ -87,7 +87,7 @@ export class Competence extends AbstractFeature {
     get vecus() {
         const vecus = [];
         for (let v of this.actor.items.filter(i => i.type === 'vecu')) {
-            if (Version.data(v).competences.find(c => c === this.sid) != null) {
+            if (Version.data(v).competences?.find(c => c === this.sid) != null) {
                 vecus.push(v);
             }
         }
@@ -126,7 +126,7 @@ export class Competence extends AbstractFeature {
 
         // Remove the competence from all embedded vecus
         for (let o of this.actor.items.filter(i => i.type === 'vecu')) {
-            const competences = Version.data(o).competences.filter(i => i !== this.item.sid);
+            const competences = (Version.data(o).competences ?? []).filter(i => i !== this.item.sid);
             await o.update({ [Version.path(o, 'competences')]: competences });
         }
 
