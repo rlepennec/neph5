@@ -95,18 +95,21 @@ export class NephilimChat {
             data.flags = this.flags;
         }
 
-        // Set the whisper and blind parameters according to the player roll mode settings
-        switch (game.settings.get('core', 'messageMode')) {
-            case 'gmroll':
-                data.whisper = ChatMessage.getWhisperRecipients('GM').map((u) => u.id);
-                break;
-            case 'blindroll':
-                data.whisper = ChatMessage.getWhisperRecipients('GM').map((u) => u.id);
-                data.blind = true;
-                break;
-            case 'selfroll':
-                data.whisper = [game.user.id];
-                break;
+        // Applique le mode de message choisi par le joueur. En v14, les modes sont
+        // public, gm, blind, self et ic : les anciens noms gmroll, blindroll et
+        // selfroll ne correspondent plus, et tous les messages partaient en public.
+        //
+        // Un message qui porte un jet opposé doit rester visible des clients qui
+        // y répondent : le hook renderChatMessageHTML ne se déclenche que chez
+        // ceux qui voient le message. En mode privé, aveugle ou pour soi, il est
+        // donc chuchoté au MJ, à l'émetteur et aux propriétaires de la cible.
+        const mode = game.settings.get('core', 'messageMode');
+        const opposed = this.flags?.[game.system.id]?.[Constants.OPPOSED];
+        if (opposed != null && ['gm', 'blind', 'self'].includes(mode)) {
+            data.whisper = NephilimChat.destinatairesOpposes(opposed);
+            ChatMessage.applyMode(data, 'gm');
+        } else {
+            ChatMessage.applyMode(data, mode);
         }
 
         // Create the chat
@@ -128,6 +131,30 @@ export class NephilimChat {
         // Call the template renderer.
         return await foundry.applications.handlebars.renderTemplate(this.template, data);
 
+    }
+
+    /**
+     * Destinataires d'un message de jet opposé envoyé en mode privé.
+     * @param opposed Le drapeau opposed du message (actor, token, purpose, result).
+     * @returns les identifiants des MJ, de l'émetteur et, pour une attaque
+     * ciblée, des joueurs propriétaires de la cible.
+     */
+    static destinatairesOpposes(opposed) {
+        const ids = new Set([game.user.id]);
+        for (const user of game.users) {
+            if (user.isGM) ids.add(user.id);
+        }
+        const target = opposed?.purpose?.type === 'combat' ? opposed?.purpose?.target : null;
+        if (target != null) {
+            // La cible est cherchée dans toutes les scènes, pas seulement celle affichée.
+            const actor = game.scenes?.find(s => s.tokens.has(target))?.tokens.get(target)?.actor;
+            if (actor != null) {
+                for (const user of game.users) {
+                    if (actor.testUserPermission(user, 'OWNER')) ids.add(user.id);
+                }
+            }
+        }
+        return [...ids];
     }
 
     /**
