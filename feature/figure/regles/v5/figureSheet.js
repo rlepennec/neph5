@@ -505,7 +505,7 @@ export class FigureSheet extends CombatantMixinSheet(HistoricalSheet) {
 
     /** Ajoute un laboratoire en déposant un acteur alchimiste sur l'onglet laboratoire. */
     static async _onDropLaboratory(event, document) {
-        const laboratoires = this.document.regles.alchimie.laboratoires;
+        const laboratoires = this.document.regles.alchimie.laboratoires ?? [];
         if (!laboratoires.includes(document.sid)) {
             await new IncarnationsV5(this.document).ecrireAlchimie({ laboratoires: [...laboratoires, document.sid] });
         }
@@ -521,7 +521,7 @@ export class FigureSheet extends CombatantMixinSheet(HistoricalSheet) {
     static async _onDeleteLaboratory(event, target) {
         if (this.locked) return;
         const sid = this.document.regles.alchimie.courant;
-        const labs = this.document.regles.alchimie.laboratoires.filter(i => i !== sid);
+        const labs = (this.document.regles.alchimie.laboratoires ?? []).filter(i => i !== sid);
         await new IncarnationsV5(this.document).ecrireAlchimie({ laboratoires: labs, courant: null });
     }
 
