@@ -111,6 +111,18 @@ export class Passe extends AbstractFeature {
     }
 
     /**
+     * Décompose la difficulté, terme à terme comme difficulty().
+     * @Override
+     */
+    difficultyTerms(parameters) {
+        const termes = [];
+        let total = AbstractFeature.toInt(this.base * 10);
+        termes.push("base " + total);
+        total += AbstractFeature.terme(termes, "modificateur", parameters?.modifier);
+        return { termes, total };
+    }
+
+    /**
      * @Override
      */
     async initializeRoll() {
@@ -135,6 +147,7 @@ export class Passe extends AbstractFeature {
                 richSentence: this.sentenceOf(result),
                 img: this.img,
                 total: result.roll._total,
+                detailsJet: result.details,
             })
             .withRoll(result.roll)
             .create();

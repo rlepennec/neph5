@@ -147,6 +147,24 @@ export class Dracomachie extends AbstractFocus {
     }
 
     /**
+     * Détaille le modificateur : Ka Air, menace et, pour un charme, la condition.
+     * @Override
+     */
+    modifierTerms(parameters, termes) {
+        if (this.domaine !== 'charmes' && this.domaine !== 'passes') {
+            return super.modifierTerms(parameters, termes);
+        }
+        const ka = parameters == null ? this.actor.getKa('air') : parameters.ka;
+        const menace = parameters?.opposition == null ? 50 : parameters.opposition * 10;
+        let total = AbstractFocus.terme(termes, "Ka Air", ka);
+        total += AbstractFocus.terme(termes, "menace", -menace);
+        if (this.domaine === 'charmes') {
+            total += AbstractFocus.terme(termes, "condition", -this.condition(parameters));
+        }
+        return total;
+    }
+
+    /**
      * @Override
      */
     condition(parameters) {

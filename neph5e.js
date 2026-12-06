@@ -304,6 +304,10 @@ Hooks.once("init", function () {
     // SYNCHRONE, avant le premier await ; release() le rend si aucune réaction
     // n'a finalement été ouverte.
     Hooks.on("renderChatMessageHTML", async (message, html) => {
+        // Le détail des jets du MJ (réglage « Jets détaillés ») n'est affiché qu'aux MJ.
+        if (!game.user.isGM && message.author?.isGM) {
+            html.querySelectorAll(".chat-detail-jet").forEach(e => e.remove());
+        }
         if (!OpposedRollBuilder.claim(message)) return;
         const reaction = await OpposedRollBuilder.create(message);
         if (reaction == null) {

@@ -59,6 +59,13 @@ export class Pratique extends AbstractFocus {
     /**
      * @Override
      */
+    modifierLabel() {
+        return "aide";
+    }
+
+    /**
+     * @Override
+     */
     modifier(parameters) {
         return parameters?.aide == null ? 0 : parameters.aide * 10;
     }

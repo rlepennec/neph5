@@ -61,6 +61,18 @@ export class Pacte extends AbstractFeature {
     }
 
     /**
+     * Décompose la difficulté, terme à terme comme difficulty().
+     * @Override
+     */
+    difficultyTerms(parameters) {
+        const termes = [];
+        let total = AbstractFeature.toInt(this.base * 10);
+        termes.push("base " + total);
+        total += AbstractFeature.terme(termes, "modificateur", parameters?.modifier);
+        return { termes, total };
+    }
+
+    /**
      * @Override
      */
     async initializeRoll() {
@@ -86,6 +98,7 @@ export class Pacte extends AbstractFeature {
                 richSentence: this.sentence,
                 img: this.item.img,
                 total: result.roll._total,
+                detailsJet: result.details,
                 result: this.sentenceOf(result)
             })
             .withRoll(result.roll)
