@@ -253,6 +253,17 @@ Hooks.once("init", function () {
         await MigrationTools.migrate();
     });
 
+    // Interface en mode sombre à chaque lancement, quel que soit le choix du joueur.
+    // core.uiConfig est un réglage client, écrit de façon synchrone : posé au hook
+    // setup, il est pris en compte par Foundry qui applique le thème juste après.
+    Hooks.once('setup', () => {
+        const uiConfig = game.settings.get('core', 'uiConfig');
+        if (uiConfig?.colorScheme?.interface !== 'dark') {
+            game.settings.set('core', 'uiConfig',
+                foundry.utils.mergeObject(uiConfig, { colorScheme: { interface: 'dark' } }, { inplace: false }));
+        }
+    });
+
     // Add some controls : l'éphéméride, commune, et les outils des règles de la version courante
     // (voir Regles), relus à chaque affichage des contrôles
     Hooks.on("getSceneControlButtons", controls => {
