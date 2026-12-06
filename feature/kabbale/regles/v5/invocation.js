@@ -81,6 +81,13 @@ export class Invocation extends AbstractFocus {
     /**
      * @Override
      */
+    modifierLabel() {
+        return "Ka";
+    }
+
+    /**
+     * @Override
+     */
     modifier(parameters) {
         if (Version.data(this.item).element === 'choix') {
             return parameters == null ? this.actor.regles.getKa('air') : parameters.ka;

@@ -135,6 +135,13 @@ export class Formule extends AbstractFocus {
     /**
      * @Override
      */
+    modifierLabel() {
+        return "construct";
+    }
+
+    /**
+     * @Override
+     */
     modifier(parameters) {
         if (Version.data(this.item).elements[0] === 'quintuple') {
             const substance = Version.data(this.item).substance;

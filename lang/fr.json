@@ -65,6 +65,8 @@
     "SETTINGS.interfaceNephilimDesc": "Applique le style de Nephilim à l'interface de Foundry (contrôles, barre latérale, chat, fenêtres), en plus du thème clair ou sombre. Réglage propre à chaque utilisateur.",
     "SETTINGS.combatDetaille": "Combat détaillé",
     "SETTINGS.combatDetailleDesc": "Affiche, sous les blessures infligées, le détail du calcul des dommages (impact, défense, protection, minimum, critique)",
+    "SETTINGS.jetsDetailles": "Jets détaillés",
+    "SETTINGS.jetsDetaillesDesc": "Affiche, sous chaque jet, le détail de la difficulté (base, fraternité, blessures, approche, modificateurs) et la lecture du dé (réussite, critique, marge). Le détail des jets du MJ n'est visible que des MJ",
     "SETTINGS.styleItemSheet": "Style",
     "SETTINGS.styleItemSheetDesc": "Permet de définir le style des feuilles",
     "SETTINGS.version": "Version des règles",

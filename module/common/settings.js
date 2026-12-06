@@ -207,6 +207,15 @@ export const registerSystemSettings = function () {
         default: false
     });
 
+    game.settings.register('neph5e', 'jetsDetailles', {
+        config: true,
+        scope: 'world',
+        name: game.i18n.localize('SETTINGS.jetsDetailles'),
+        hint: game.i18n.localize('SETTINGS.jetsDetaillesDesc'),
+        type: Boolean,
+        default: false
+    });
+
     game.settings.register('neph5e', 'debug', {
         config: true,
         scope: 'world',

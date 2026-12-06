@@ -208,20 +208,7 @@ export class AbstractFeature {
 
         const b = AbstractFeature.toInt(this.data?.base?.difficulty);
         const f = AbstractFeature.toInt(parameters?.fraternite);
-
-        let base = null;
-        switch (game.settings.get('neph5e', 'fraternitePolicy')) {
-            case 'bonus':
-                const ps = AidesV5.getSapiences(b/10) + AidesV5.getSapiences(f/10);
-                base = AidesV5.getLevel(ps) * 10;
-                break;
-            case 'maximum':
-                base = Math.max(b, f);
-                break;
-            case 'standard':
-                base = b + AidesV5.fraterniteBonus(f/10) * 10;
-                break;
-        }
+        const base = AbstractFeature.baseFraternite(b, f);
 
         // Le malus de blessure réduit d'abord le Vécu (ou la Compétence) utilisé, jusqu'à 0 ;
         // l'approche et les autres modificateurs s'ajoutent ensuite (voir baseBlessee).
@@ -232,6 +219,153 @@ export class AbstractFeature {
             + AbstractFeature.toInt(parameters?.mnemos)
             + this.modifier(parameters);
 
+    }
+
+    /**
+     * @param b La difficulté de base (Vécu, Compétence…), en %.
+     * @param f La Fraternité utilisée, en %, 0 sinon.
+     * @returns la base complétée par la Fraternité, selon le réglage du monde.
+     */
+    static baseFraternite(b, f) {
+        switch (game.settings.get('neph5e', 'fraternitePolicy')) {
+            case 'bonus': {
+                const ps = AidesV5.getSapiences(b/10) + AidesV5.getSapiences(f/10);
+                return AidesV5.getLevel(ps) * 10;
+            }
+            case 'maximum':
+                return Math.max(b, f);
+            case 'standard':
+                return b + AidesV5.fraterniteBonus(f/10) * 10;
+        }
+        return null;
+    }
+
+    /**
+     * Décompose la difficulté pour le détail du jet (réglage « Jets détaillés »). Suit le
+     * calcul de difficulty() : une sous-classe qui redéfinit l'une redéfinit l'autre. Si les
+     * termes ne retombent pas sur la difficulté, l'écart est affiché comme « autres ».
+     * @param parameters All the action parameters.
+     * @returns { termes, total } : les termes lisibles et leur somme.
+     */
+    difficultyTerms(parameters) {
+        const termes = [];
+        const b = AbstractFeature.toInt(this.data?.base?.difficulty);
+        const f = AbstractFeature.toInt(parameters?.fraternite);
+        const base = AbstractFeature.baseFraternite(b, f);
+        termes.push((this.data?.base?.name ?? "base") + " " + b);
+        if (f !== 0) {
+            termes.push("fraternité " + f + " → " + base);
+        }
+        const blessures = AbstractFeature.toInt(parameters?.blessures, this.data?.blessures);
+        let total = AbstractFeature.baseBlessee(base, blessures);
+        if (blessures !== 0) {
+            termes.push("blessures " + AbstractFeature.signe(blessures) + " → " + total);
+        }
+        total += AbstractFeature.terme(termes, "modificateur", parameters?.modifier);
+        total += AbstractFeature.terme(termes, "approche", parameters?.approche);
+        total += AbstractFeature.terme(termes, "métamorphe", parameters?.metamorphe);
+        total += AbstractFeature.terme(termes, "mnémos", parameters?.mnemos);
+        total += this.modifierTerms(parameters, termes);
+        return { termes, total };
+    }
+
+    /**
+     * Ajoute au détail de la difficulté le modificateur propre à l'action (voir modifier).
+     * Une sous-classe peut le décomposer davantage.
+     * @param parameters All the action parameters.
+     * @param termes     Les termes déjà posés.
+     * @returns la valeur ajoutée, égale à modifier(parameters).
+     */
+    modifierTerms(parameters, termes) {
+        return AbstractFeature.terme(termes, this.modifierLabel(), this.modifier(parameters));
+    }
+
+    /**
+     * @returns le libellé du modificateur propre à l'action (voir modifier).
+     */
+    modifierLabel() {
+        return "action";
+    }
+
+    /**
+     * Ajoute un terme non nul au détail de la difficulté.
+     * @param termes  Les termes déjà posés.
+     * @param libelle Le libellé du terme.
+     * @param valeur  Sa valeur, en %.
+     * @returns la valeur entière ajoutée, 0 si elle est nulle ou absente.
+     */
+    static terme(termes, libelle, valeur) {
+        const v = AbstractFeature.toInt(valeur);
+        if (!isNaN(v) && v !== 0) {
+            termes.push(libelle + " " + AbstractFeature.signe(v));
+            return v;
+        }
+        return 0;
+    }
+
+    /**
+     * @param v Une valeur entière.
+     * @returns la valeur signée : « +10 », « −20 », « 0 ».
+     */
+    static signe(v) {
+        return v > 0 ? "+" + v : v < 0 ? "−" + Math.abs(v) : "0";
+    }
+
+    /**
+     * Le détail d'un jet (réglage « Jets détaillés ») : la décomposition de la difficulté,
+     * puis la lecture du dé.
+     * @param parameters All the action parameters.
+     * @param total      Le résultat du d100.
+     * @param difficulty La difficulté du jet.
+     * @returns les lignes du détail, vide si le réglage est inactif.
+     */
+    detailsOf(parameters, total, difficulty) {
+        if (game.settings.get('neph5e', 'jetsDetailles') !== true) {
+            return [];
+        }
+        const details = [];
+        try {
+            const { termes, total: somme } = this.difficultyTerms(parameters);
+            if (somme !== difficulty) {
+                termes.push("autres " + AbstractFeature.signe(difficulty - somme));
+            }
+            details.push("Difficulté : " + termes.join(", ") + " = " + difficulty);
+        } catch (err) {
+            console.warn("Nephilim | Détail de la difficulté indisponible", err);
+            details.push("Difficulté : " + difficulty);
+        }
+        details.push("Jet : " + AbstractFeature.lectureDe(total, difficulty));
+        return details;
+    }
+
+    /**
+     * @param total      Le résultat du d100.
+     * @param difficulty La difficulté du jet.
+     * @returns la lecture du dé, selon evaluate() : par exemple « 34 ≤ 80 → réussite,
+     *          marge 3 », « 44 ≤ 80 → double, critique, marge 4 », « 85 > 80 → échec ».
+     */
+    static lectureDe(total, difficulty) {
+        const { success, fumble, critical, margin } = AbstractFeature.evaluate(total, difficulty);
+        let texte;
+        if (total === 100) {
+            texte = "100 → " + (fumble ? "double, échec désastreux" : "échec automatique");
+        } else if (total === 1) {
+            texte = "1 → réussite automatique";
+        } else {
+            texte = total + (success ? " ≤ " : " > ") + difficulty + " → ";
+            texte += fumble ? "double, échec désastreux"
+                : critical ? "double, critique"
+                : success ? "réussite"
+                : "échec";
+        }
+        if (success && margin !== 0) {
+            const dizaine = Math.floor(total / 10);
+            texte += ", marge " + margin;
+            if (margin !== dizaine) {
+                texte += " (" + dizaine + " + " + (margin - dizaine) + " au-delà de 100)";
+            }
+        }
+        return texte;
     }
 
     /**
@@ -321,6 +455,7 @@ export class AbstractFeature {
                 total: result.roll._total,
                 result: result.sentence,
                 extra: result.extra,
+                detailsJet: result.details,
                 impact: this.displayedImpact()
             })
             .withRoll(result.roll)
@@ -379,7 +514,8 @@ export class AbstractFeature {
             critical: critical,
             margin: margin,
             sentence: sentence,
-            extra: game.settings.get('neph5e', 'extraChatMessages') === true ? this.extraChatSentence(fumble, fail, critical, margin) : null
+            extra: game.settings.get('neph5e', 'extraChatMessages') === true ? this.extraChatSentence(fumble, fail, critical, margin) : null,
+            details: this.detailsOf(parameters, roll._total, difficulty)
         }
     }
 

@@ -246,6 +246,7 @@ export class Defense extends AbstractCombatFeature {
                 richSentence: this.sentenceOf(this.winner),
                 img: this.attack.actor.img,
                 total: result.roll?._total,
+                detailsJet: result.details,
                 effects : this.effectsOf(this.winner),
                 // Les blessures sont annoncées une fois appliquées (voir Health) : l'absorption
                 // ne s'affiche que si le MJ applique lui-même les dégâts du défenseur.

@@ -46,8 +46,13 @@ export const EvenementsV5 = {
      * verrou SYNCHRONE, avant le premier await ; release() le rend si aucune réaction n'a
      * finalement été ouverte.
      * @param message The chat message.
+     * @param html    Le HTML du message rendu.
      */
-    async messageAffiche(message) {
+    async messageAffiche(message, html) {
+        // Le détail des jets du MJ (réglage « Jets détaillés ») n'est affiché qu'aux MJ.
+        if (!game.user.isGM && message.author?.isGM) {
+            html?.querySelectorAll(".chat-detail-jet").forEach(e => e.remove());
+        }
         if (!OpposedRollBuilder.claim(message)) return;
         const reaction = await OpposedRollBuilder.create(message);
         if (reaction == null) {

@@ -61,6 +61,10 @@
         <label class="chat-extra">{{extra}}</label>
         {{/if}}
 
+        {{#each detailsJet as |detail|}}
+        <label class="chat-extra chat-detail-jet">{{detail}}</label>
+        {{/each}}
+
         {{#each details as |detail|}}
         <label class="chat-extra">{{detail}}</label>
         {{/each}}

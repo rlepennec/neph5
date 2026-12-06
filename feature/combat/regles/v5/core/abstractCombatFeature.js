@@ -36,6 +36,33 @@ export class AbstractCombatFeature extends AbstractFeature {
     }
 
     /**
+     * Décompose la difficulté de combat, terme à terme comme difficulty().
+     * @Override
+     */
+    difficultyTerms(parameters) {
+        const data = this.data;
+        const termes = [];
+        const b = AbstractCombatFeature.toInt(data?.base?.difficulty);
+        termes.push((data?.base?.name ?? "base") + " " + b);
+        const blessures = AbstractFeature.toInt(parameters?.blessures, data?.blessures);
+        let total = AbstractFeature.baseBlessee(b, blessures);
+        if (blessures !== 0) {
+            termes.push("blessures " + AbstractFeature.signe(blessures) + " → " + total);
+        }
+        total += AbstractFeature.terme(termes, "modificateur", parameters?.modifier);
+        total += AbstractFeature.terme(termes, "approche", parameters?.approche);
+        total += AbstractFeature.terme(termes, "adversaire au sol", data?.foeOnGround?.modifier);
+        total += AbstractFeature.terme(termes, "au sol", data?.onGround?.modifier);
+        total += AbstractFeature.terme(termes, "étourdi", data?.stunned?.modifier);
+        total += AbstractFeature.terme(termes, "attaque", data?.attack?.modifier);
+        total += AbstractFeature.terme(termes, "défense suivante", data?.nextDefense?.modifier);
+        total += AbstractFeature.terme(termes, "visée", data?.visee);
+        total += AbstractFeature.terme(termes, "manœuvre", this.manoeuverModifier(parameters));
+        total += AbstractFeature.terme(termes, "arme", this.weaponModifier(data?.weapon));
+        return { termes, total };
+    }
+
+    /**
      * Attaque opposée sur une cible avec une marge supérieure à 10 : l'attaquant répartit
      * ses degrés au-delà de 10 entre dommages et malus de défense adverse, avant que le
      * message ne propose la défense. Sa répartition voyage dans le résultat de l'attaque
