@@ -41,7 +41,7 @@ export class Laboratoire {
      */
     static getAll(actor) {
         const all = [];
-        for (let sid of actor.system.alchimie.laboratoires) {
+        for (let sid of actor.system.alchimie.laboratoires ?? []) {
             const _actor = game.actors.find(i => i.sid === sid);
             if (_actor != null) {
                 all.push({
