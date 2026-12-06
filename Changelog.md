@@ -1,7 +1,13 @@
-# 1.7.1
+# 1.7.3
 Corrections d'anomalies
 Ajout d'une description détaillée des jets
 Passage par défaut en interface sombre
+
+# 1.7.2
+Corrections d'anomalies
+
+# 1.7.1
+Corrections d'anomalies
 
 # 1.7.0
 Mise à jour pour Foundry v14
